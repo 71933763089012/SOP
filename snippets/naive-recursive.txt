@@ -1,0 +1,17 @@
+void Recursive(bool[] alreadyTaken, Branch branch, int pointer)
+{
+  for (int i = 0; i < Participants; i++)
+  {
+    if (alreadyTaken[i] || i == pointer)
+      continue;
+    branch.Options++;
+    if (Information[pointer, i])
+      continue;
+    alreadyTaken[i] = true;
+    branch.Branches.Add(new(i));
+    Recursive(alreadyTaken, branch.Branches[^1], pointer + 1);
+    alreadyTaken[i] = false;
+  }
+  if (pointer == Participants - 1 && !alreadyTaken[pointer])
+    branch.Options++;
+}

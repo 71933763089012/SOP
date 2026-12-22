@@ -1,0 +1,22 @@
+Fraction[] forward = new Fraction[stateCount];
+forward[0] = Fraction.One();
+for (int mask = 0; mask < stateCount; mask++)
+{
+  Fraction prefixWeight = forward[mask];
+  if (prefixWeight == 0)
+    continue;
+  int person = bitCount[mask];
+  if (person == n)
+    continue;
+  for (int name = 0; name < n; name++)
+  {
+    int bit = 1 << name;
+    if ((mask & bit) != 0)
+      continue;
+    Fraction edgeWeight = weights[person, name];
+    if (edgeWeight == 0)
+      continue;
+    int nextMask = mask | bit;
+    forward[nextMask] += prefixWeight * edgeWeight;
+  }
+}

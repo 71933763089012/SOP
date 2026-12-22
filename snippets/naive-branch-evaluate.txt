@@ -1,0 +1,15 @@
+public Fraction Evaluate(int layer, long divisor, Fraction[,] fractions)
+{
+  Fraction weight;
+  if (Options == 0)
+    weight = new Fraction(1, divisor);
+  else
+  {
+    weight = Fraction.Zero();
+    divisor *= Options;
+    foreach (Branch branch in Branches)
+      weight += branch.Evaluate(layer + 1, divisor, fractions);
+  }
+  fractions[layer, Value] += weight;
+  return weight;
+}

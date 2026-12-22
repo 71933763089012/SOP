@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Compile everything fully optimised from the start, so the first measurements are not slower than the rest -->
+    <TieredCompilation>false</TieredCompilation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Common\Common.csproj" />
+    <!-- All three programs have a class called Program, so each gets its own alias -->
+    <ProjectReference Include="..\Naive\Naive.csproj" Aliases="NaiveAlg" />
+    <ProjectReference Include="..\Complete\Complete.csproj" Aliases="CompleteAlg" />
+    <ProjectReference Include="..\Fast\Fast.csproj" Aliases="FastAlg" />
+  </ItemGroup>
+
+</Project>

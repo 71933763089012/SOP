@@ -1,0 +1,6 @@
+n: 3 to 30
+Algorithms: 2 (Complete), 3 (Fast)
+Mode: count calculations in about 600 s per n and algorithm
+Information: fixed, none
+Memory limit: automatic (half of the free memory)
+Time limit per calculation: 600 s

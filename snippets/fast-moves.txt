@@ -1,0 +1,37 @@
+List<Move> Moves(int k, int m, int mask)
+{
+  List<Move> moves = [];
+  int trackedInBowl = System.Numerics.BitOperations.PopCount((uint)mask);
+  int q = (n - k) - m - trackedInBowl;
+  if (q < 0 || m > poolFuture[k]) return moves;
+  bool kIsPool = bitOf[k] < 0;
+  List<(Fraction p, bool ownIn)> cases = [];
+  if (!kIsPool)
+    cases.Add((Fraction.One(), (mask >> bitOf[k] & 1) == 1));
+  else
+  {
+    int P = poolFuture[k];
+    if (m > 0) cases.Add((new Fraction(m, P), true));
+    if (P - m > 0) cases.Add((new Fraction(P - m, P), false));
+  }
+  foreach (var (pc, ownIn) in cases)
+  {
+    int d = (n - k) - (ownIn ? 1 : 0);
+    if (d == 0) continue;
+    int mBase = (kIsPool && ownIn) ? m - 1 : m;
+    if (poolAllowed[k])
+    {
+      if (mBase > 0)
+        moves.Add(new(pc * new Fraction(mBase, d), mBase - 1, mask, -1));
+      if (q > 0)
+        moves.Add(new(pc * new Fraction(q, d), mBase, mask, -1));
+    }
+    for (int b = 0; b < s; b++)
+    {
+      int name = trackedList[b];
+      if (name == k || (mask >> b & 1) == 0 || information[k, name]) continue;
+      moves.Add(new(pc * new Fraction(1, d), mBase, mask & ~(1 << b), name));
+    }
+  }
+  return moves;
+}

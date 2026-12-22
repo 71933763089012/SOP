@@ -1,0 +1,22 @@
+bool[] tracked = new bool[n];
+poolAllowed = new bool[n];
+for (int k = 0; k < n; k++)
+{
+  List<int> F = [], A = [];
+  for (int j = 0; j < n; j++)
+  {
+    if (j == k) continue;
+    if (information[k, j]) F.Add(j); else A.Add(j);
+  }
+  if (F.Count <= A.Count)
+  {
+    poolAllowed[k] = true;
+    foreach (int j in F) tracked[j] = true;
+  }
+  else
+  {
+    poolAllowed[k] = false;
+    foreach (int j in A) tracked[j] = true;
+  }
+}
+TrackedNames = [.. Enumerable.Range(0, n).Where(j => tracked[j])];

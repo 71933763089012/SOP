@@ -1,0 +1,6 @@
+n: 3 to 30
+Algorithms: 1 (Naive), 2 (Complete), 3 (Fast)
+Mode: count calculations in about 300 s per n and algorithm
+Information: random, known draw 10 %, pair 40 %, seed 426733735
+Memory limit: automatic (half of the free memory)
+Time limit per calculation: 300 s

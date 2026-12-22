@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Common/Common.csproj" />
+  <Project Path="Naive/Naive.csproj" />
+  <Project Path="Complete/Complete.csproj" />
+  <Project Path="Fast/Fast.csproj" />
+  <Project Path="Simulation/Simulation.csproj" />
+  <Project Path="Benchmark/Benchmark.csproj" />
+</Solution>
