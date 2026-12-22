@@ -236,8 +236,8 @@
       align: (right, center, left),
       [Skrevet af], [:], [#authors],
       [Fag], [:], [Matematik A og Programmering B],
-      [Vejledere], [:], [Mirsad Kadribasic (mka)],
-      [Skole], [:], [AGC],
+      [Vejledere], [:], [Mirsad Kadribasic],
+      [Skole], [:], [Aarhus Gymnasium, Aarhus C],
       [Klasse], [:], [24htcE],
     )
     #line()
